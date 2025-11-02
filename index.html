@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Page Replacement Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Page Replacement Visualizer — FIFO / LRU / Optimal</h1>
+    </header>
+
+    <section class="controls card">
+      <div class="form-row">
+        <div class="field" style="flex:1 1 100%">
+          <label>Reference boxes (enter one page per box)</label>
+          <div id="refBoxesContainer" class="refboxes"></div>
+
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <button id="addBoxBtn" class="secondary">Add Box</button>
+            <button id="removeBoxBtn" class="secondary">Remove Box</button>
+            <button id="fillExampleBtn" class="secondary">Fill Example</button>
+            <button id="clearBoxesBtn" class="secondary">Clear Boxes</button>
+            <div style="margin-left:8px;color:var(--muted);align-self:center;font-size:13px">
+              Tip: each box accepts up to 3 chars (e.g., 12). Empty boxes ignored.
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Frames</label>
+          <input id="framesInput" type="number" min="1" value="3" />
+        </div>
+        <div class="field">
+          <label>Algorithm</label>
+          <select id="algoSelect">
+            <option>FIFO</option>
+            <option>LRU</option>
+            <option>Optimal</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Speed (ms)</label>
+          <input id="speedInput" type="number" min="50" value="700" />
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:10px">
+        <button id="startBtn">Start</button>
+        <button id="stepBtn" class="secondary">Step</button>
+        <button id="playBtn" class="secondary">Play</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+        <button id="clearBtn" class="secondary">Clear All</button>
+      </div>
+    </section>
+
+    <main class="grid">
+      <aside class="card panel">
+        <h3>Frames</h3>
+        <div id="framesArea" class="frames"></div>
+        <div id="statusText" class="status">Idle — enter inputs and click Start</div>
+
+        <div class="stats" style="margin-top:12px">
+          <div class="stat">Processed: <div id="processed">0</div></div>
+          <div class="stat">Page Faults: <div id="faults">0</div></div>
+          <div class="stat">Hits: <div id="hits">0</div></div>
+          <div class="stat">Fault Rate: <div id="frate">0%</div></div>
+        </div>
+      </aside>
+
+      <section class="card panel">
+        <h3>Reference string & Timeline</h3>
+        <div id="refStrip" class="refstrip"></div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+    </main>
+
+    <footer>Designed and Developed by Anshika Rai - 23BCE0080 | Page Replacement Visualizer Project</footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
